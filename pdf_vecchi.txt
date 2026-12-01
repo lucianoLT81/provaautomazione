@@ -2,10 +2,6 @@ BUR-2026-92-0.fd.pdf
 BUR-2026-92-0.pdf
 BUR-2026-92-1.fd.pdf
 BUR-2026-92-1.pdf
-BUR-2026-92-2.fd.pdf
-BUR-2026-92-2.pdf
-BUR-2026-92-3.fd.pdf
-BUR-2026-92-3.pdf
 BUR-2026-93-0.fd.pdf
 BUR-2026-93-0.pdf
 BUR-2026-93-1.fd.pdf
@@ -18,3 +14,7 @@ BUR-2026-95-0.fd.pdf
 BUR-2026-95-0.pdf
 BUR-2026-95-1.fd.pdf
 BUR-2026-95-1.pdf
+BUR-2026-96-0.fd.pdf
+BUR-2026-96-0.pdf
+BUR-2026-96-1.fd.pdf
+BUR-2026-96-1.pdf
