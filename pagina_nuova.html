@@ -604,6 +604,48 @@
 		     return false;
 			});
 			
+			// --- INIZIO NUOVO CODICE PER IL LINK ESTERNO ---
+		    
+		    // Variabile temporanea per salvare l'URL del link cliccato
+		    let destinazioneSalvata = "";
+
+		    // Intercetta il click sui link con classe "link-esterno"
+		    $(".link-esterno").click(function(event) {
+		        // 1. Blocca l'apertura immediata del link
+		        event.preventDefault(); 
+		        
+		        // 2. Prendi l'URL dal tag 'href'
+		        destinazioneSalvata = $(this).attr("href");
+		        
+		        // 3. Estrae solo il dominio (es. form.agid.gov.it) per mostrarlo nel testo
+		        try {
+		            const urlObj = new URL(destinazioneSalvata);
+		            $("#urlDestinazione").text(urlObj.hostname);
+		        } catch(e) {
+		            // Callback di sicurezza se l'URL non è standard
+		            $("#urlDestinazione").text(destinazioneSalvata);
+		        }
+		        
+		        // 4. Mostra la modale (usando il metodo jQuery .show() o .fadeIn())
+		        $("#modalLinkEsterno").fadeIn(200);
+		    });
+
+		    // Gestione del pulsante "Apri il nuovo sito"
+		    $("#btnApriSito").click(function() {
+		        $("#modalLinkEsterno").hide();
+		        if (destinazioneSalvata) {
+		            window.open(destinazioneSalvata, "_blank"); // Apre in una nuova scheda
+		        }
+		    });
+
+		    // Gestione del pulsante "Rimani sul sito"
+		    $("#btnRimaniSito").click(function() {
+		        $("#modalLinkEsterno").fadeOut(200); // Nasconde la modale
+		        destinazioneSalvata = ""; // Svuota la variabile
+		    });
+		    
+		    // --- FINE NUOVO CODICE ---
+			
 			jQuery.extend(jQuery.validator.messages, {
 				required: "Dato Obbligatorio."
 			});			
@@ -740,10 +782,31 @@
 					<li><a href="https://www.regione.lazio.it/bur/normativa-manualistica">Normativa e manualistica</a></li>
 					<li><a href="https://www.regione.lazio.it/bur/redazione-recapiti">Redazione e recapiti</a></li>
 					<li><a href="https://www.regione.lazio.it/bur/assolvimento-imposta-bollo">Assolvimento imposta di bollo</a></li>
-					<li><a href="https://form.agid.gov.it/r_lazio/bollettino_ufficiale_regione_lazio/dichiarazione">Dichiarazione di accessibilità</a></li>
+					<li>
+					    <a href="https://form.agid.gov.it/r_lazio/bollettino_ufficiale_regione_lazio/dichiarazione" class="link-esterno">
+					        Dichiarazione di accessibilità
+					    </a>
+					</li>
 		   	</ul>
+
+
+<div id="modalLinkEsterno" class="modal-overlay">
+    <div class="modal-wrapper">
+        <h3 style="margin-top: 0; color: #333;">LINK ESTERNO</h3>
+        <p style="line-height: 1.5; color: #555;">
+            Attenzione, hai cliccato su un link esterno al portale, il sito di destinazione potrebbe contenere degli strumenti di tracciamento. 
+            <br><br>
+            Link di destinazione: <strong id="urlDestinazione"></strong>
+        </p>
+        
+        <div class="modal-buttons">
+            <button id="btnApriSito" class="btn-green">Apri il nuovo sito</button>
+            <button id="btnRimaniSito" class="btn-blue">Rimani sul sito</button>
+        </div>
+    </div>
+</div>
 		   			   	
-	    </div>    
+	</div>    
 	    <div id="rightside">
 	     <form target="_self" action="" accept-charset="UTF-8" method="POST" enctype="application/x-www-form-urlencoded" id="terminal" name="terminal" autocomplete="off" onsubmit="return false;">
 	           <div id="result">
@@ -759,6 +822,22 @@
       </tr>
       </thead>
       <tbody>
+      <tr class="resulttr">
+       <td>98</td>
+       <td>09/12/2026</td>
+       <td>2026/12/09</td>
+       <td>Ordinario</td>
+       <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-98-0.pdf');"><span class="openfile" >BUR-2026-98-0.pdf</span></a></td>
+       <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-98-0.fd.pdf');"><span class="openfile" >BUR-2026-98-0.fd.pdf</span></a></td>
+      </tr>
+      <tr class="resulttr">
+       <td>98</td>
+       <td>09/12/2026</td>
+       <td>2026/12/09</td>
+       <td>Supplemento 1</td>
+       <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-98-1.pdf');"><span class="openfile" >BUR-2026-98-1.pdf</span></a></td>
+       <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-98-1.fd.pdf');"><span class="openfile" >BUR-2026-98-1.fd.pdf</span></a></td>
+      </tr>
       <tr class="resulttr">
        <td>97</td>
        <td>03/12/2026</td>
@@ -823,22 +902,6 @@
        <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-94-1.pdf');"><span class="openfile" >BUR-2026-94-1.pdf</span></a></td>
        <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-94-1.fd.pdf');"><span class="openfile" >BUR-2026-94-1.fd.pdf</span></a></td>
       </tr>
-      <tr class="resulttr">
-       <td>93</td>
-       <td>19/11/2026</td>
-       <td>2026/11/19</td>
-       <td>Ordinario</td>
-       <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-93-0.pdf');"><span class="openfile" >BUR-2026-93-0.pdf</span></a></td>
-       <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-93-0.fd.pdf');"><span class="openfile" >BUR-2026-93-0.fd.pdf</span></a></td>
-      </tr>
-      <tr class="resulttr">
-       <td>93</td>
-       <td>19/11/2026</td>
-       <td>2026/11/19</td>
-       <td>Supplemento 1</td>
-       <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-93-1.pdf');"><span class="openfile" >BUR-2026-93-1.pdf</span></a></td>
-       <td>    <a href="#" ONCLICK="onGenericStreamRead('BUR-2026-93-1.fd.pdf');"><span class="openfile" >BUR-2026-93-1.fd.pdf</span></a></td>
-      </tr>
       </tbody>
       </table>
       <INPUT TYPE="HIDDEN" NAME="BL_PAR_GENERIC_FILE_0" ID="BL_PAR_GENERIC_FILE_0" VALUE="">
@@ -852,7 +915,7 @@
 	      <INPUT TYPE="HIDDEN" NAME="BL_DIALOG_SEARCHNAMES" VALUE="" />
 	      <INPUT TYPE="HIDDEN" NAME="BL_DIALOG_SEARCHVALS" VALUE="" />
 	      <INPUT TYPE="HIDDEN" NAME="BL_DIALOG_BLOCK" VALUE="0" />
-	      <INPUT TYPE="HIDDEN" NAME="TICKET" VALUE="1a23b564130" />
+	      <INPUT TYPE="HIDDEN" NAME="TICKET" VALUE="1a2589a3e56" />
 	      <INPUT TYPE="HIDDEN" NAME="BL_ACTION" VALUE="" />	      
 	     </form>
 	    </div>
