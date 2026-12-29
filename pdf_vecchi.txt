@@ -1,7 +1,5 @@
 BUR-2026-100-0.fd.pdf
 BUR-2026-100-0.pdf
-BUR-2026-100-1.fd.pdf
-BUR-2026-100-1.pdf
 BUR-2026-101-0.fd.pdf
 BUR-2026-101-0.pdf
 BUR-2026-101-1.fd.pdf
@@ -16,5 +14,7 @@ BUR-2026-103-1.fd.pdf
 BUR-2026-103-1.pdf
 BUR-2026-103-2.fd.pdf
 BUR-2026-103-2.pdf
-BUR-2026-99-0.fd.pdf
-BUR-2026-99-0.pdf
+BUR-2026-104-0.fd.pdf
+BUR-2026-104-0.pdf
+BUR-2026-104-1.fd.pdf
+BUR-2026-104-1.pdf
